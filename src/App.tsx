@@ -6,6 +6,7 @@
 import React from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { AndroidFrame } from './components/AndroidFrame';
+import { ExpiryGuard } from './components/ExpiryGuard';
 
 // Customer Screens
 import { SplashScreen } from './components/customer/SplashScreen';
@@ -120,12 +121,8 @@ const MainContainer: React.FC = () => {
 
       {/* Main Body View */}
       {appMode === 'customer' ? (
-        <div className="flex-1 flex items-center justify-center p-2 sm:p-4 bg-slate-900/90 overflow-y-auto">
-          <AndroidFrame
-            isFramed={isPhoneFramed}
-            onToggleFramed={() => setIsPhoneFramed(!isPhoneFramed)}
-            activeScreenTitle={customerScreen.toUpperCase().replace('_', ' ')}
-          >
+        <div className="flex-1 flex flex-col bg-slate-50 overflow-y-auto">
+          <AndroidFrame>
             {/* Screen Router */}
             {!isLoggedIn && customerScreen !== 'splash' ? (
               <LoginScreen />
@@ -183,7 +180,9 @@ const MainContainer: React.FC = () => {
 export default function App() {
   return (
     <AppProvider>
-      <MainContainer />
+      <ExpiryGuard>
+        <MainContainer />
+      </ExpiryGuard>
     </AppProvider>
   );
 }

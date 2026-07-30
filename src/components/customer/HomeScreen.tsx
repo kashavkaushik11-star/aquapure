@@ -431,13 +431,6 @@ export const HomeScreen: React.FC = () => {
                           ₹{product.originalPrice}
                         </span>
                       )}
-                      <button
-                        onClick={(e) => openPriceEditor(e, product)}
-                        className="p-1 text-slate-400 hover:text-blue-600 bg-slate-100 hover:bg-blue-50 rounded-lg transition-colors ml-0.5"
-                        title="Change Price (अपने हिसाब से रेट तय करें)"
-                      >
-                        <Edit3 className="w-3 h-3" />
-                      </button>
                     </div>
 
                     <button
@@ -517,118 +510,6 @@ export const HomeScreen: React.FC = () => {
         </div>
 
       </div>
-
-      {/* ==================== CUSTOM PRICE EDITOR MODAL ==================== */}
-      {editingPriceProduct && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4 relative">
-            <button
-              onClick={() => setEditingPriceProduct(null)}
-              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="flex items-center space-x-3 border-b border-slate-100 pb-3">
-              <div className="w-12 h-14 shrink-0 bg-sky-50 rounded-xl flex items-center justify-center p-1 border border-sky-100">
-                <WaterBottle3D type={editingPriceProduct.imageType} size="sm" />
-              </div>
-              <div>
-                <span className="text-[10px] font-extrabold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
-                  Set Custom Price
-                </span>
-                <h3 className="text-sm font-black text-slate-900 leading-tight mt-0.5">
-                  {editingPriceProduct.name}
-                </h3>
-                <p className="text-[10px] text-slate-500 font-medium">
-                  {editingPriceProduct.packDetails}
-                </p>
-              </div>
-            </div>
-
-            <form onSubmit={handleSaveCustomPrice} className="space-y-3">
-              <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1">
-                  Your Custom Price (₹) *
-                </label>
-                <div className="relative">
-                  <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">₹</span>
-                  <input
-                    type="number"
-                    step="1"
-                    min="0"
-                    value={newPrice}
-                    onChange={(e) => setNewPrice(e.target.value)}
-                    className="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl font-black text-slate-900 text-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-                    placeholder="Enter price"
-                    required
-                    autoFocus
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1">
-                  Original M.R.P. (₹) <span className="text-[10px] text-slate-400 font-normal">(Optional for strike-through)</span>
-                </label>
-                <div className="relative">
-                  <span className="absolute left-3 top-2.5 text-slate-400 font-bold text-sm">₹</span>
-                  <input
-                    type="number"
-                    step="1"
-                    min="0"
-                    value={newOriginalPrice}
-                    onChange={(e) => setNewOriginalPrice(e.target.value)}
-                    className="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl font-bold text-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-                    placeholder="e.g. 25"
-                  />
-                </div>
-              </div>
-
-              {/* Quick Preset Buttons */}
-              <div className="pt-1">
-                <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
-                  Quick Presets
-                </p>
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  {[10, 15, 20, 25, 30, 50, 60, 80].map((preset) => (
-                    <button
-                      type="button"
-                      key={preset}
-                      onClick={() => setNewPrice(preset.toString())}
-                      className={`px-2.5 py-1 text-xs font-bold rounded-lg border transition-all ${
-                        newPrice === preset.toString()
-                          ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
-                          : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
-                      }`}
-                    >
-                      ₹{preset}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-3 flex items-center space-x-2">
-                <button
-                  type="button"
-                  onClick={() => setEditingPriceProduct(null)}
-                  className="flex-1 py-2.5 bg-slate-100 text-slate-700 text-xs font-bold rounded-xl hover:bg-slate-200 transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="flex-1 py-2.5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-xs font-black rounded-xl shadow-md shadow-blue-500/30 hover:opacity-95 transition-all flex items-center justify-center space-x-1"
-                >
-                  <Check className="w-4 h-4" />
-                  <span>Save Price</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
     </div>
   );
 };

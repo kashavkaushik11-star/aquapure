@@ -1,0 +1,23 @@
+{
+  "short_name": "Aquapure",
+  "name": "Aquapure - Premium Natural Mineral Water",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/Lh2GTVmH/icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.ibb.co/Lh2GTVmH/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "display": "standalone",
+  "orientation": "portrait"
+}
